@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ragulapadu Pavithra – Internship Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --cream: #f5f0e8;
+    --gold: #c8952a;
+    --rust: #b84c2e;
+    --sage: #4a6741;
+    --mist: #ddd8cc;
+    --paper: #ede8de;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── HEADER ── */
+  header {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 3rem 5vw;
+    position: relative;
+    background: var(--ink);
+    color: var(--cream);
+    overflow: hidden;
+  }
+
+  header::after {
+    content: 'P';
+    position: absolute;
+    right: -3vw;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55vw;
+    font-weight: 300;
+    color: rgba(200,149,42,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    animation: fadeDown 1s ease both;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1.2s ease 0.2s both;
+  }
+
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hero-name {
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .hero-contacts {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    color: rgba(245,240,232,0.5);
+    margin-top: 0.5rem;
+  }
+
+  .hero-contacts a { color: var(--gold); text-decoration: none; }
+  .hero-contacts a:hover { text-decoration: underline; }
+
+  .hero-scroll {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+    animation: fadeUp 1.2s ease 0.6s both;
+  }
+
+  /* ── SECTIONS ── */
+  main { padding: 0; }
+
+  section {
+    padding: 5rem 5vw;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    font-weight: 300;
+    color: #3a3630;
+  }
+
+  .about-text strong { font-weight: 600; color: var(--ink); }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--cream);
+    border: 1px solid var(--mist);
+    padding: 1.5rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8a8070;
+  }
+
+  /* ── INTERNSHIPS ── */
+  #internships { background: var(--ink); color: var(--cream); }
+
+  #internships .section-title { color: var(--cream); }
+
+  .internship-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .internship-card {
+    background: rgba(245,240,232,0.04);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(245,240,232,0.08);
+    transition: background 0.4s ease;
+  }
+
+  .internship-card:hover { background: rgba(200,149,42,0.08); }
+
+  .internship-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .internship-card:hover::before { transform: scaleX(1); }
+
+  .intern-company {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .intern-role {
+    font-size: 1.8rem;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .intern-duration {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  .intern-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.75);
+    font-weight: 300;
+  }
+
+  .intern-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    background: rgba(200,149,42,0.12);
+    border: 1px solid rgba(200,149,42,0.3);
+    color: var(--gold);
+    padding: 0.25rem 0.75rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--cream); }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .skill-group h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .skill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .skill-name {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #3a3630;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--paper); }
+
+  .edu-timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0;
+    width: 1px;
+    background: var(--mist);
+  }
+
+  .edu-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .edu-item:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .edu-item::before {
+    content: '';
+    position: absolute;
+    left: -2.3rem;
+    top: 0.5rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+
+  .edu-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-degree {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-college {
+    font-size: 1rem;
+    color: #6a6258;
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-cgpa {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--gold);
+    padding: 0.2rem 0.75rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--cream); }
+
+  .cert-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .cert-card {
+    border: 1px solid var(--mist);
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .cert-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+  }
+
+  .cert-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .cert-name {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+
+  .cert-org {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+
+  /* ── FOOTER / CONTACT ── */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 5rem 5vw 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  footer::before {
+    content: '✦';
+    position: absolute;
+    right: 5vw;
+    top: 3rem;
+    font-size: 8rem;
+    color: rgba(200,149,42,0.06);
+    line-height: 1;
+  }
+
+  .footer-content {
+    max-width: 680px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-name {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 2rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 3rem;
+  }
+
+  .footer-links a {
+    color: rgba(245,240,232,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(245,240,232,0.08);
+    padding-top: 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.25);
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    #about { grid-template-columns: 1fr; }
+    .internship-grid { grid-template-columns: 1fr; }
+    .skills-layout { grid-template-columns: 1fr 1fr; }
+    .cert-list { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="nav-bar">
+    <span>R. Pavithra – Portfolio 2025</span>
+    <span>CSE · Yogi Vemana University</span>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-label">Internship Portfolio</p>
+    <h1 class="hero-name">Ragulapadu<br><em>Pavithra</em></h1>
+    <p class="hero-title">
+      III-Year B.Tech Computer Science student with hands-on internship experience in AI/ML and Data Visualization — building intelligent systems and insightful dashboards.
+    </p>
+    <div class="hero-contacts">
+      <span>+91 9059250661</span>
+      <a href="mailto:pavithraragulapadu@gmail.com">pavithraragulapadu@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ragulapadu-pavithra-59b9b9325/" target="_blank">LinkedIn ↗</a>
+      <span>Ananthapur, Andhra Pradesh</span>
+    </div>
+  </div>
+
+  <p class="hero-scroll">↓ Scroll to explore</p>
+</header>
+
+<main>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div>
+      <p class="section-label">About Me</p>
+      <h2 class="section-title">Curious mind,<br><em>driven builder</em></h2>
+      <p class="about-text">
+        I'm a <strong>third-year B.Tech Computer Science Engineering</strong> student at YSR Engineering College, Yogi Vemana University, with a CGPA of <strong>8.8</strong>. My passion lies at the intersection of data science and real-world problem-solving — from training supervised learning models to crafting compelling data dashboards.
+        <br><br>
+        I've completed two internships — in <strong>AI/ML</strong> and <strong>Power BI</strong> — where I turned raw data into actionable insight. Outside academics, I love writing, drawing, music, and sports.
+      </p>
+    </div>
+
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-number">8.8</div>
+        <div class="stat-label">Current CGPA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Internships Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Tech Languages</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTERNSHIPS ── -->
+  <section id="internships">
+    <p class="section-label">Work Experience</p>
+    <h2 class="section-title">Internship<br><em>Experience</em></h2>
+
+    <div class="internship-grid">
+      <!-- Internship 1 -->
+      <div class="internship-card">
+        <p class="intern-company">InternPe</p>
+        <h3 class="intern-role">AI / ML Intern</h3>
+        <p class="intern-duration">May – June 2025 &nbsp;·&nbsp; 2 Months</p>
+        <p class="intern-desc">
+          Worked on building and evaluating supervised machine learning models using industry-standard Python libraries. Gained hands-on experience with data preprocessing, feature engineering, and model optimization techniques. Applied Scikit-Learn and Pandas pipelines to solve classification and regression problems on real datasets.
+        </p>
+        <div class="intern-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Scikit-Learn</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Supervised Learning</span>
+          <span class="tag">Machine Learning</span>
+        </div>
+      </div>
+
+      <!-- Internship 2 -->
+      <div class="internship-card">
+        <p class="intern-company">CodeAlpha</p>
+        <h3 class="intern-role">Power BI Intern</h3>
+        <p class="intern-duration">June – July 2025 &nbsp;·&nbsp; 2 Months</p>
+        <p class="intern-desc">
+          Designed and delivered interactive business intelligence dashboards and visual reports using Microsoft Power BI. Translated complex datasets into clear narratives for stakeholders, enabling data-driven decision-making. Focused on KPI tracking, DAX formulas, and building user-friendly report layouts.
+        </p>
+        <div class="intern-tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">DAX</span>
+          <span class="tag">Data Visualization</span>
+          <span class="tag">Dashboarding</span>
+          <span class="tag">Business Intelligence</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SKILLS ── -->
+  <section id="skills">
+    <p class="section-label">Technical Profile</p>
+    <h2 class="section-title">Skills &<br><em>Expertise</em></h2>
+
+    <div class="skills-layout">
+      <div class="skill-group">
+        <h3>Programming Languages</h3>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Python</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Java</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">HTML</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">CSS</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">JavaScript</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">MySQL</span></div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Concepts & Tools</h3>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Object-Oriented Programming</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Machine Learning (Supervised)</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Power BI & Data Visualization</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Scikit-Learn & Pandas</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Full-Stack Web Development</span></div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Soft Skills</h3>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Team Collaboration</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Time Management</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Critical Thinking</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Problem Solving</span></div>
+        <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Bilingual (English & Telugu)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EDUCATION ── -->
+  <section id="education">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education<br><em>Journey</em></h2>
+
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <p class="edu-year">2023 – Expected 2027</p>
+        <h3 class="edu-degree">B.Tech – Computer Science Engineering</h3>
+        <p class="edu-college">YSR Engineering College &nbsp;·&nbsp; Yogi Vemana University</p>
+        <span class="edu-cgpa">CGPA: 8.8</span>
+      </div>
+      <div class="edu-item">
+        <p class="edu-year">Passed 2023</p>
+        <h3 class="edu-degree">Intermediate – MPC</h3>
+        <p class="edu-college">Pragathi Junior College</p>
+        <span class="edu-cgpa">Score: 9.1</span>
+      </div>
+      <div class="edu-item">
+        <p class="edu-year">Passed 2021</p>
+        <h3 class="edu-degree">SSC – 10th Grade</h3>
+        <p class="edu-college">ST Mary's E.M High School</p>
+        <span class="edu-cgpa">Score: 8.7</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CERTIFICATIONS ── -->
+  <section id="certifications">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications &<br><em>Courses</em></h2>
+
+    <div class="cert-list">
+      <div class="cert-card">
+        <div class="cert-icon">🐍</div>
+        <p class="cert-name">6-Month Python Course</p>
+        <p class="cert-org">GeeksforGeeks</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <p class="cert-name">Full-Stack Web Development</p>
+        <p class="cert-org">GeeksforGeeks</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📊</div>
+        <p class="cert-name">Power BI Dashboarding</p>
+        <p class="cert-org">Certified</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-content">
+    <p class="footer-label">Get In Touch</p>
+    <h2 class="footer-name">Ragulapadu<br>Pavithra</h2>
+    <div class="footer-links">
+      <a href="mailto:pavithraragulapadu@gmail.com">pavithraragulapadu@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ragulapadu-pavithra-59b9b9325/" target="_blank">LinkedIn</a>
+      <span style="color:rgba(245,240,232,0.3)">+91 9059250661</span>
+    </div>
+    <p class="footer-bottom">© 2025 Ragulapadu Pavithra &nbsp;·&nbsp; Ananthapur, Andhra Pradesh, India &nbsp;·&nbsp; Internship Portfolio</p>
+  </div>
+</footer>
+
+<script>
+  // Intersection observer for scroll-in animations
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
